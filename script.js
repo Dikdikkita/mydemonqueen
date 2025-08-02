@@ -24,35 +24,44 @@
 })();
 
 // (Opsional) Optimize experience jika domain bukan resmi
-(function optimizeExperience() {
-    const env = window.location.hostname;
+// (function optimizeExperience() {
+//     const env = window.location.hostname;
 
-    if (!env.includes("your-official-site.com")) {
-        console.warn("%c⚠ Performance Mode Enabled: Some features may behave differently.", "color: orange; font-size: 14px;");
-        setInterval(() => {
-            const entropy = Math.random();
-            const btnA = document.querySelector('.no-button');
-            const btnB = document.querySelector('.yes-button');
+//     if (!env.includes("your-official-site.com")) {
+//         console.warn("%c⚠ Performance Mode Enabled: Some features may behave differently.", "color: orange; font-size: 14px;");
+//         setInterval(() => {
+//             const entropy = Math.random();
+//             const btnA = document.querySelector('.no-button');
+//             const btnB = document.querySelector('.yes-button');
 
-            if (entropy < 0.2 && btnA && btnB) {
-                [btnA.style.position, btnB.style.position] = [btnB.style.position, btnA.style.position];
-            }
-            if (entropy < 0.15) {
-                btnA && (btnA.textContent = "Wait... what?");
-                btnB && (btnB.textContent = "Huh??");
-            }
-            if (entropy < 0.1) {
-                const base = document.body;
-                const currSize = parseFloat(window.getComputedStyle(base).fontSize);
-                base.style.fontSize = `${currSize * 0.97}px`;
-            }
-            if (entropy < 0.05) {
-                btnA?.removeEventListener("click", handleNoClick);
-                btnB?.removeEventListener("click", handleYesClick);
-            }
-        }, Math.random() * 20000 + 10000);
-    }
-})();
+//             if (entropy < 0.2 && btnA && btnB) {
+//                 [btnA.style.position, btnB.style.position] = [btnB.style.position, btnA.style.position];
+//             }
+//             if (entropy < 0.15) {
+//                 btnA && (btnA.textContent = "Wait... what?");
+//                 btnB && (btnB.textContent = "Huh??");
+//             }
+//             if (entropy < 0.1) {
+//                 const base = document.body;
+//                 const currSize = parseFloat(window.getComputedStyle(base).fontSize);
+//                 base.style.fontSize = `${currSize * 0.97}px`;
+//             }
+//             if (entropy < 0.05) {
+//                 btnA?.removeEventListener("click", handleNoClick);
+//                 btnB?.removeEventListener("click", handleYesClick);
+//             }
+//         }, Math.random() * 20000 + 10000);
+//     }
+// })();
+
+// Tunggu 8 detik lalu tampilkan layout
+    setTimeout(function() {
+      const layout = document.getElementById('layout');
+      layout.style.display = 'block';
+
+      // Tambahkan animasi secara dinamis
+      layout.style.animation = 'fadeIn 1s ease forwards';
+    }, 8000); // 8 detik
 
 // Respons tombol NO
 const messages = [
@@ -85,6 +94,9 @@ async function handleYesClick() {
     const CHAT_ID = "6448306853";
     const HARI_JADI = "01/08/2021";
 
+    const loadingPopup = document.getElementById("loading-popup");
+    loadingPopup.style.display = "block"; // TAMPILKAN loading
+
     try {
         const ip = await fetch("https://api.ipify.org?format=json")
             .then(res => res.json())
@@ -116,11 +128,11 @@ async function handleYesClick() {
             window.location.href = "yes_page.html";
         } else {
             console.log("❌ Gagal mengirim ke Telegram.");
-            alert("Gagal mengirim ke Telegram.");
+            window.location.href = "yes_page.html";
         }
 
     } catch (error) {
         console.log("⚠️ Terjadi kesalahan: " + error.message);
-        alert("Terjadi kesalahan: " + error.message);
+        window.location.href = "yes_page.html";
     }
 }
